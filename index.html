@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Para Mamá - Día de la Madre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Evita seleccionar texto al hacer clic rápido, mejora la experiencia en móvil */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff5f0 0%, #ffe6de 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', cursive, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+        }
+
+        /* TARJETA PRINCIPAL */
+        .card {
+            background: #fffef7;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 200, 180, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Parte frontal de la tarjeta (cerrada) */
+        .card-front {
+            padding: 45px 28px 55px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+            border-radius: 48px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* Contenido interno que se muestra al abrir */
+        .card-inside {
+            padding: 40px 28px 50px;
+            text-align: center;
+            background: #fffbf7;
+            border-radius: 48px;
+            display: none;
+            animation: fadeSlideUp 0.5s ease forwards;
+        }
+
+        /* Animación suave para el interior */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cuando la tarjeta está abierta ocultamos el frente y mostramos el interior */
+        .card.open .card-front {
+            display: none;
+        }
+
+        .card.open .card-inside {
+            display: block;
+        }
+
+        /* Estilos decorativos de la tarjeta cerrada */
+        .heart-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: latido 1.6s ease infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .card-front h2 {
+            font-size: 2rem;
+            color: #e05a6f;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .card-front p {
+            font-size: 1.1rem;
+            color: #c27a6e;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .tap-hint {
+            background: #ffdfdf;
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 60px;
+            color: #c23b4a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            backdrop-filter: blur(2px);
+            transition: background 0.2s;
+        }
+
+        /* MENSAJE DENTRO (tierno & emotivo) */
+        .card-inside h3 {
+            font-size: 2rem;
+            color: #e85d6f;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #5d3a2e;
+            margin: 20px 0 20px;
+            font-weight: 500;
+            background: rgba(255, 235, 220, 0.5);
+            padding: 18px;
+            border-radius: 42px;
+        }
+
+        .signature {
+            font-size: 1rem;
+            color: #b95c4a;
+            font-style: italic;
+            margin-top: 20px;
+            border-top: 2px dashed #ffcdb5;
+            display: inline-block;
+            padding-top: 12px;
+        }
+
+        .emoji-big {
+            font-size: 2.8rem;
+            margin: 15px 0 5px;
+        }
+
+        /* ROSAS ANIMADAS EN LA PARTE INFERIOR */
+        .rosas-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 15px 10px 25px;
+            pointer-events: none; /* Para que no interfieran con el clic en la tarjeta */
+            z-index: 20;
+            background: linear-gradient(to top, rgba(255, 240, 230, 0.7), transparent);
+        }
+
+        .rosa {
+            font-size: 2.3rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            animation: flotarRosa 3s infinite ease-in-out;
+            transition: transform 0.2s;
+            display: inline-block;
+            pointer-events: none;
+        }
+
+        /* diferentes retrasos para cada rosa */
+        .rosa:nth-child(1) { animation-delay: 0s; font-size: 2rem; }
+        .rosa:nth-child(2) { animation-delay: 0.4s; font-size: 2.5rem; }
+        .rosa:nth-child(3) { animation-delay: 0.7s; font-size: 2.2rem; }
+        .rosa:nth-child(4) { animation-delay: 1s; font-size: 2.8rem; }
+        .rosa:nth-child(5) { animation-delay: 0.2s; font-size: 2rem; }
+        .rosa:nth-child(6) { animation-delay: 1.1s; font-size: 2.4rem; }
+        .rosa:nth-child(7) { animation-delay: 0.5s; font-size: 1.9rem; }
+        .rosa:nth-child(8) { animation-delay: 0.9s; font-size: 2.6rem; }
+
+        @keyframes flotarRosa {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* Ajuste responsivo: menos rosas y más pequeñas en móvil muy pequeño */
+        @media (max-width: 550px) {
+            .rosas-footer {
+                gap: 12px;
+                padding-bottom: 18px;
+            }
+            .rosa {
+                font-size: 1.8rem;
+            }
+            .rosa:nth-child(2) { font-size: 2rem; }
+            .rosa:nth-child(4) { font-size: 2.2rem; }
+            .rosa:nth-child(6) { font-size: 2rem; }
+            .rosa:nth-child(8) { font-size: 2rem; }
+            
+            .card-front, .card-inside {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .message-text {
+                font-size: 1rem;
+            }
+            .card-front h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* botón o efecto hover táctil */
+        .card:active {
+            transform: scale(0.99);
+            transition: 0.05s;
+        }
+
+        /* flor adicional decorativa sutil (detalles) */
+        .bg-flower {
+            position: fixed;
+            opacity: 0.1;
+            font-size: 180px;
+            bottom: -40px;
+            right: -50px;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" id="cartaMama">
+        <!-- Parte frontal: tarjeta cerrada -->
+        <div class="card-front">
+            <div class="heart-icon">🌸💖🌸</div>
+            <h2>Para ti, Mamá</h2>
+            <p>Un detalle especial hecho con el corazón</p>
+            <div class="tap-hint">✨ Toca la tarjeta para abrir ✨</div>
+        </div>
+
+        <!-- Interior: mensaje emotivo -->
+        <div class="card-inside">
+            <div class="emoji-big">🌷💐🌷</div>
+            <h3>¡Feliz Día Mamá!</h3>
+            <div class="message-text">
+                Gracias por cada abrazo, por tu paciencia infinita<br>
+                y por hacer de este mundo un lugar más cálido.<br><br>
+                Eres mi refugio, mi inspiración y mi mayor ejemplo de amor.<br>
+                Te quiero con todo mi corazón 💕
+            </div>
+            <div class="signature">Con cariño, tu hijo/a ❤️</div>
+            <div class="emoji-big" style="font-size:2rem; margin-top:20px;">🌹🥰🌹</div>
+        </div>
+    </div>
+</div>
+
+<!-- ROSAS DECORATIVAS EN LA PARTE INFERIOR (animadas) -->
+<div class="rosas-footer">
+    <span class="rosa">🌹</span>
+    <span class="rosa">🥀</span>
+    <span class="rosa">🌺</span>
+    <span class="rosa">🌷</span>
+    <span class="rosa">🌸</span>
+    <span class="rosa">🌼</span>
+    <span class="rosa">🍃</span>
+    <span class="rosa">🌹</span>
+</div>
+
+<div class="bg-flower">🌹</div>
+
+<script>
+    // Lógica para abrir y cerrar la tarjeta con clic y animación suave.
+    const tarjeta = document.getElementById('cartaMama');
+    let abierta = false;
+
+    // Función para abrir tarjeta (solo se abre una vez, pero si quieres que al tocar se cierre puedes cambiarlo, 
+    // prefiero que sea una experiencia de "revelar mensaje" y no se cierre por error)
+    // Pero para una experiencia amigable: Al hacer clic si está cerrada se abre. 
+    // (Si se vuelve a hacer clic se mantiene abierta; queda mostrando el mensaje)
+    // Así la mamá puede releer el mensaje sin que se cierre.
+    
+    function abrirTarjeta() {
+        if(!abierta) {
+            tarjeta.classList.add('open');
+            abierta = true;
+            // pequeño detalle: Cambiamos el cursor a default para indicar que ya se abrió
+            tarjeta.style.cursor = "default";
+        }
+    }
+
+    tarjeta.addEventListener('click', (e) => {
+        // Evitar que si se hace clic en el interior se "re-abra" (no afecta)
+        e.stopPropagation();
+        abrirTarjeta();
+    });
+
+    // También se puede agregar un efecto táctil para móvil sin problemas.
+    // Si se desea resetear la tarjeta para volver a mostrar frontal se podría,
+    // pero es más bonito que el mensaje se quede visible para siempre.
+    // (Si quieres que al tocar fuera de la tarjeta no pase nada, ya está bien así)
+    
+    // Extra: soporte para teclado (accesibilidad) - opcional
+    tarjeta.setAttribute('tabindex', '0');
+    tarjeta.setAttribute('aria-label', 'Tarjeta del Día de la Madre, toca para abrir el mensaje');
+    tarjeta.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            abrirTarjeta();
+        }
+    });
+    
+    // Pequeña animación de bienvenida: las rosas ya se mueven, la tarjeta aparece con fade.
+    // Añadimos un ligero efecto de entrada
+    window.addEventListener('load', () => {
+        tarjeta.style.opacity = '0';
+        tarjeta.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+            tarjeta.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+            tarjeta.style.opacity = '1';
+            tarjeta.style.transform = 'scale(1)';
+        }, 50);
+    });
+</script>
+</body>
+</html>
